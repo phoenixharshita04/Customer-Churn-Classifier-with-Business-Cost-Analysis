@@ -46,8 +46,8 @@ def main():
     success_rate = 0.8
     
     print("Cost Model Configuration:")
-    print(f"  - Cost of Retention Incentive Offer: ${cost_incentive:.2f}")
-    print(f"  - Customer Lifetime Value (CLV): ${customer_lifetime_value:.2f} (Loss if customer churns)")
+    print(f"  - Cost of Retention Incentive Offer: Rs. {cost_incentive:.2f}")
+    print(f"  - Customer Lifetime Value (CLV): Rs. {customer_lifetime_value:.2f} (Loss if customer churns)")
     print(f"  - Retention Success Probability: {success_rate*100:.0f}% (Chance customer stays after offer)")
     
     analyzer = BusinessCostAnalyzer(
@@ -79,21 +79,21 @@ def main():
         print(f"Copied cost curve plot to artifact directory: {plot_path_artifact}")
 
     print_section_header("Step 4: Financial Performance Summary")
-    print(f"{'Strategy / Scenario':<35} | {'Total Cost ($)':<15} | {'Relative Savings ($)':<20}")
+    print(f"{'Strategy / Scenario':<35} | {'Total Cost (Rs. )':<15} | {'Relative Savings (Rs. )':<20}")
     print("-" * 76)
-    print(f"{'1. Baseline: Do Nothing (No Retention)':<35} | ${cost_do_nothing:13,.2f} | Reference")
-    print(f"{'2. Baseline: Target Everyone':<35} | ${cost_target_everyone:13,.2f} | ${cost_do_nothing - cost_target_everyone:18,.2f}")
-    print(f"{'3. Default ML Model (Threshold = 0.50)':<35} | ${cost_default_ml:13,.2f} | ${cost_do_nothing - cost_default_ml:18,.2f}")
-    print(f"{'4. Optimized ML Model (Threshold = ' + f'{opt_t:.2f}':<35}) | ${min_cost:13,.2f} | ${cost_do_nothing - min_cost:18,.2f}")
+    print(f"{'1. Baseline: Do Nothing (No Retention)':<35} | Rs. {cost_do_nothing:10,.2f} | Reference")
+    print(f"{'2. Baseline: Target Everyone':<35} | Rs. {cost_target_everyone:10,.2f} | Rs. {cost_do_nothing - cost_target_everyone:18,.2f}")
+    print(f"{'3. Default ML Model (Threshold = 0.50)':<35} | Rs. {cost_default_ml:10,.2f} | Rs. {cost_do_nothing - cost_default_ml:18,.2f}")
+    print(f"{'4. Optimized ML Model (Threshold = ' + f'{opt_t:.2f}':<35}) | Rs. {min_cost:10,.2f} | Rs. {cost_do_nothing - min_cost:18,.2f}")
     print("-" * 76)
     
     print("\n--- Additional Savings Insights ---")
     savings_opt_vs_default = cost_default_ml - min_cost
     savings_opt_vs_target_everyone = cost_target_everyone - min_cost
     
-    print(f"• By tuning the threshold from 0.50 to {opt_t:.2f}, you save an extra ${savings_opt_vs_default:,.2f} on the test set alone!")
-    print(f"• Optimized ML Model saves ${cost_do_nothing - min_cost:,.2f} compared to doing nothing (a {((cost_do_nothing - min_cost)/cost_do_nothing)*100:.1f}% reduction in loss).")
-    print(f"• Optimized ML Model saves ${savings_opt_vs_target_everyone:,.2f} compared to targeting everyone.")
+    print(f"• By tuning the threshold from 0.50 to {opt_t:.2f}, you save an extra Rs. {savings_opt_vs_default:,.2f} on the test set alone!")
+    print(f"• Optimized ML Model saves Rs. {cost_do_nothing - min_cost:,.2f} compared to doing nothing (a {((cost_do_nothing - min_cost)/cost_do_nothing)*100:.1f}% reduction in loss).")
+    print(f"• Optimized ML Model saves Rs. {savings_opt_vs_target_everyone:,.2f} compared to targeting everyone.")
 
     print_section_header("Step 5: Targeting Decisions Comparison")
     print(f"{'Confusion Matrix Count':<25} | {'Default ML (t=0.50)':<20} | {'Optimized ML (t=' + f'{opt_t:.2f})':<22}")
@@ -107,8 +107,8 @@ def main():
     if opt_t < 0.5:
         print("Note: The optimized threshold is LOWER than 0.50. This means the model is more aggressive\n"
               "about targeting. Even if a customer has a lower probability of churning (e.g., 30%), it is\n"
-              "financially smarter to spend $20 to save them (with an 80% success probability) than to risk\n"
-              "losing their entire $100 CLV.")
+              "financially smarter to spend Rs. 20 to save them (with an 80% success probability) than to risk\n"
+              "losing their entire Rs. 100 CLV.")
     else:
         print("Note: The optimized threshold is HIGHER than 0.50. This means the model is more selective\n"
               "about targeting, minimizing wasted offers (False Positives) because the incentive cost is\n"

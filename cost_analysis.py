@@ -7,8 +7,8 @@ class BusinessCostAnalyzer:
     def __init__(self, cost_incentive=20.0, customer_lifetime_value=100.0, success_rate=0.8):
         """
         Initializes the business cost parameters.
-        - cost_incentive (C_A): Cost of offering retention incentive (e.g., $20)
-        - customer_lifetime_value (CLV): The loss value of a churned customer (e.g., $100)
+        - cost_incentive (C_A): Cost of offering retention incentive (e.g., Rs. 20)
+        - customer_lifetime_value (CLV): The loss value of a churned customer (e.g., Rs. 100)
         - success_rate (p_success): Probability that a churner accepts the offer and is saved (e.g., 0.8)
         """
         self.C_A = cost_incentive
@@ -103,21 +103,21 @@ class BusinessCostAnalyzer:
         
         # Plot baselines
         plt.axhline(y=analysis_results['cost_do_nothing'], color='red', linestyle='--', 
-                    label=f"Baseline: Do Nothing (${analysis_results['cost_do_nothing']:,.0f})")
+                    label=f"Baseline: Do Nothing (Rs. {analysis_results['cost_do_nothing']:,.0f})")
         plt.axhline(y=analysis_results['cost_target_everyone'], color='orange', linestyle='--', 
-                    label=f"Baseline: Target Everyone (${analysis_results['cost_target_everyone']:,.0f})")
+                    label=f"Baseline: Target Everyone (Rs. {analysis_results['cost_target_everyone']:,.0f})")
         plt.axhline(y=analysis_results['cost_default_ml'], color='purple', linestyle=':', 
-                    label=f"Default ML (t=0.50) (${analysis_results['cost_default_ml']:,.0f})")
+                    label=f"Default ML (t=0.50) (Rs. {analysis_results['cost_default_ml']:,.0f})")
         
         # Highlight optimal threshold
         opt_t = analysis_results['optimal_threshold']
         min_c = analysis_results['min_cost']
         plt.scatter(opt_t, min_c, color='green', s=100, zorder=5, 
-                    label=f"Optimal Threshold (t={opt_t:.2f}): ${min_c:,.0f}")
+                    label=f"Optimal Threshold (t={opt_t:.2f}): Rs. {min_c:,.0f}")
         
         plt.title(f"Business Cost Optimization using {model_name}", fontsize=14, fontweight='bold', pad=15)
         plt.xlabel("Churn Prediction Threshold (Probability)", fontsize=12)
-        plt.ylabel("Total Cost ($)", fontsize=12)
+        plt.ylabel("Total Cost (Rs. )", fontsize=12)
         plt.grid(True, linestyle=':', alpha=0.6)
         plt.legend(fontsize=10, loc='best')
         
@@ -125,8 +125,8 @@ class BusinessCostAnalyzer:
         savings_vs_do_nothing = analysis_results['cost_do_nothing'] - min_c
         savings_vs_default = analysis_results['cost_default_ml'] - min_c
         
-        info_text = (f"Max Savings vs. Do Nothing: ${savings_vs_do_nothing:,.0f}\n"
-                     f"Extra Savings vs. Default ML (0.50): ${savings_vs_default:,.0f}")
+        info_text = (f"Max Savings vs. Do Nothing: Rs. {savings_vs_do_nothing:,.0f}\n"
+                     f"Extra Savings vs. Default ML (0.50): Rs. {savings_vs_default:,.0f}")
         
         plt.gca().text(0.05, 0.05, info_text, transform=plt.gca().transAxes, fontsize=10,
                     bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="gray", alpha=0.8))

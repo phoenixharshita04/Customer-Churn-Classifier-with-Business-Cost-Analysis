@@ -94,7 +94,7 @@ st.sidebar.header("💼 Business Cost Parameters")
 st.sidebar.markdown("Adjust the financial values below to see how the optimal threshold changes:")
 
 cost_incentive = st.sidebar.slider(
-    "Retention Incentive Cost ($)", 
+    "Retention Incentive Cost (₹)", 
     min_value=5.0, 
     max_value=100.0, 
     value=20.0, 
@@ -103,7 +103,7 @@ cost_incentive = st.sidebar.slider(
 )
 
 customer_lifetime_value = st.sidebar.slider(
-    "Customer Lifetime Value (CLV) ($)", 
+    "Customer Lifetime Value (CLV) (₹)", 
     min_value=30.0, 
     max_value=500.0, 
     value=100.0, 
@@ -194,15 +194,15 @@ with left_col:
     # Generate matplotlib plot dynamically
     fig, ax = plt.subplots(figsize=(10, 6.2))
     ax.plot(analysis['thresholds'], analysis['costs'], label='Model Campaign Cost', color='#1f77b4', linewidth=2.5)
-    ax.axhline(y=cost_do_nothing, color='red', linestyle='--', label=f"Baseline: Do Nothing (${cost_do_nothing:,.0f})")
-    ax.axhline(y=cost_target_everyone, color='orange', linestyle='--', label=f"Baseline: Target Everyone (${cost_target_everyone:,.0f})")
-    ax.axhline(y=cost_default_ml, color='purple', linestyle=':', label=f"Default ML (t=0.50) (${cost_default_ml:,.0f})")
+    ax.axhline(y=cost_do_nothing, color='red', linestyle='--', label=f"Baseline: Do Nothing (₹{cost_do_nothing:,.0f})")
+    ax.axhline(y=cost_target_everyone, color='orange', linestyle='--', label=f"Baseline: Target Everyone (₹{cost_target_everyone:,.0f})")
+    ax.axhline(y=cost_default_ml, color='purple', linestyle=':', label=f"Default ML (t=0.50) (₹{cost_default_ml:,.0f})")
     
-    ax.scatter(opt_t, min_cost, color='green', s=120, zorder=5, label=f"Optimal (t={opt_t:.2f}): ${min_cost:,.0f}")
+    ax.scatter(opt_t, min_cost, color='green', s=120, zorder=5, label=f"Optimal (t={opt_t:.2f}): ₹{min_cost:,.0f}")
     
     ax.set_title(f"Business Cost Optimization using {selected_model}", fontsize=12, fontweight='bold', pad=10)
     ax.set_xlabel("Churn Prediction Threshold (Probability)", fontsize=10)
-    ax.set_ylabel("Total Cost ($)", fontsize=10)
+    ax.set_ylabel("Total Cost (₹)", fontsize=10)
     ax.grid(True, linestyle=':', alpha=0.6)
     ax.legend(fontsize=9, loc='best')
     
@@ -222,16 +222,16 @@ with right_col:
         ],
         'Threshold': ['N/A', '0.00', '0.50', f'{opt_t:.2f}'],
         'Total Cost': [
-            f"${cost_do_nothing:,.2f}", 
-            f"${cost_target_everyone:,.2f}", 
-            f"${cost_default_ml:,.2f}", 
-            f"${min_cost:,.2f}"
+            f"₹{cost_do_nothing:,.2f}", 
+            f"₹{cost_target_everyone:,.2f}", 
+            f"₹{cost_default_ml:,.2f}", 
+            f"₹{min_cost:,.2f}"
         ],
         'Net Savings': [
             '-', 
-            f"${cost_do_nothing - cost_target_everyone:,.2f}", 
-            f"${cost_do_nothing - cost_default_ml:,.2f}", 
-            f"${cost_do_nothing - min_cost:,.2f}"
+            f"₹{cost_do_nothing - cost_target_everyone:,.2f}", 
+            f"₹{cost_do_nothing - cost_default_ml:,.2f}", 
+            f"₹{cost_do_nothing - min_cost:,.2f}"
         ]
     })
     
@@ -240,9 +240,9 @@ with right_col:
     # Financial insights box
     st.info(f"""
     **💡 Key Financial Insights:**
-    * **Extra Savings**: By tuning the threshold from `0.50` to `{opt_t:.2f}`, you save an extra **${cost_default_ml - min_cost:,.2f}** on the test set!
+    * **Extra Savings**: By tuning the threshold from `0.50` to `{opt_t:.2f}`, you save an extra **₹{cost_default_ml - min_cost:,.2f}** on the test set!
     * **Cost Reduction**: The optimized ML model reduces total customer loss expenses by **{pct_savings:.1f}%**.
-    * **Efficiency**: It saves **${cost_target_everyone - min_cost:,.2f}** compared to blindly sending offers to everyone.
+    * **Efficiency**: It saves **₹{cost_target_everyone - min_cost:,.2f}** compared to blindly sending offers to everyone.
     """)
     
     # Core mathematical reasoning
@@ -251,7 +251,7 @@ with right_col:
         st.success(f"""
         **Why the threshold shifted to {opt_t:.2f} (LOWER than 0.50):**
         
-        The cost of a False Negative (losing a customer entirely, costing **${customer_lifetime_value}**) is much higher than the cost of a False Positive (offering a promotion to someone who stays anyway, costing **${cost_incentive}**).
+        The cost of a False Negative (losing a customer entirely, costing **₹{customer_lifetime_value}**) is much higher than the cost of a False Positive (offering a promotion to someone who stays anyway, costing **₹{cost_incentive}**).
         
         Therefore, it is financially optimal to be **more aggressive** and offer promotions to anyone with at least a **{opt_t*100:.0f}%** probability of leaving.
         """)
@@ -259,7 +259,7 @@ with right_col:
         st.warning(f"""
         **Why the threshold shifted to {opt_t:.2f} (HIGHER than 0.50):**
         
-        The cost of the promotion (Incentive Cost = **${cost_incentive}**) is relatively high compared to the Customer Lifetime Value (**${customer_lifetime_value}**) or success probability.
+        The cost of the promotion (Incentive Cost = **₹{cost_incentive}**) is relatively high compared to the Customer Lifetime Value (**₹{customer_lifetime_value}**) or success probability.
         
         Therefore, it is financially optimal to be **more selective** and only target customers with a very high probability (at least **{opt_t*100:.0f}%**) of churning to minimize wasted promotions.
         """)
